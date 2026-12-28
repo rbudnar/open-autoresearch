@@ -1,5 +1,9 @@
 # Testing And Validation
 
+A check proves something only if it could fail: assert known contents, and treat
+zero tests or zero inspected items as no result. Report a speed, cost or quality
+gain only when it is larger than the unchanged version's own run-to-run noise.
+
 The reference verifier scripts need PyYAML. In a fresh environment, install it
 before running the local gate:
 

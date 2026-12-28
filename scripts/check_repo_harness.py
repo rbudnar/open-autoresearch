@@ -209,8 +209,8 @@ def check_harness_metadata() -> None:
     except json.JSONDecodeError as exc:
         fail(f"{path} is not valid JSON: {exc}")
         return
-    if metadata.get("templateVersion") != "0.1.0":
-        fail(f"{path} templateVersion must be 0.1.0")
+    if metadata.get("templateVersion") != "0.5.0":
+        fail(f"{path} templateVersion must be 0.5.0")
     if not metadata.get("sourceRelease"):
         fail(f"{path} must record sourceRelease for future update planning")
     if "scripts/quality_gate.py" not in "\n".join(metadata.get("acceptedControls", [])):

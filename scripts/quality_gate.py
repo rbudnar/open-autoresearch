@@ -199,16 +199,13 @@ def check_example_ledgers() -> None:
 
 
 def check_repo_script_tests() -> None:
-    tests_dir = REPO_ROOT / "scripts" / "tests"
-    if not tests_dir.exists():
-        return
-    run([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"])
+    proc = run([sys.executable, "-m", "unittest", "discover", "-s", "scripts/tests", "-p", "test_*.py"])
+    # Python before 3.12 exits 0 when discovery finds no tests.
+    if "Ran 0 tests" in proc.stdout:
+        raise SystemExit("unittest discovery ran zero tests under scripts/tests")
 
 
 def check_agent_inbox_tests() -> None:
-    test_file = REPO_ROOT / "scripts" / "pr-agent-inbox.test.mjs"
-    if not test_file.exists():
-        return
     run(["node", "--test", "scripts/pr-agent-inbox.test.mjs"])
 
 
