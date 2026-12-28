@@ -72,4 +72,7 @@ jobs:
       - name: Full scaffold tests via discover (need PyYAML)
         run: |
           pip install pyyaml
-          python3 -m unittest discover -s template/scripts/tests -p 'test_*.py'
+          out=$(python3 -m unittest discover -s template/scripts/tests -p 'test_*.py' 2>&1) || { echo "$out"; exit 1; }
+          echo "$out"
+          # Python 3.11 exits 0 when discovery finds no tests.
+          ! grep -q '^Ran 0 tests' <<<"$out"

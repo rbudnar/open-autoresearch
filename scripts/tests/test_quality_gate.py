@@ -4,10 +4,12 @@ from __future__ import annotations
 import importlib.util
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 SCRIPT = Path(__file__).resolve().parents[1] / "quality_gate.py"
@@ -39,6 +41,12 @@ class QualityGateTests(unittest.TestCase):
             else:
                 os.environ["GITHUB_EVENT_PATH"] = previous
             Path(event_path).unlink(missing_ok=True)
+
+    def test_script_test_discovery_that_runs_nothing_fails(self) -> None:
+        empty = subprocess.CompletedProcess([], 0, stdout="Ran 0 tests in 0.000s\n\nOK\n")
+        with mock.patch.object(quality_gate, "run", return_value=empty):
+            with self.assertRaises(SystemExit):
+                quality_gate.check_repo_script_tests()
 
     def test_expected_verifier_rejection_requires_reference_rehash_pass(self) -> None:
         packet = {

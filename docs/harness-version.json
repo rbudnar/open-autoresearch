@@ -1,7 +1,9 @@
 {
-  "templateVersion": "0.1.0",
+  "templateVersion": "0.5.0",
   "source": "github.com/rbudnar/harness-engineering-bootstrap",
-  "sourceRelease": "github:rbudnar/harness-engineering-bootstrap#main",
+  "sourceRelease": "https://github.com/rbudnar/harness-engineering-bootstrap/releases/tag/v0.5.0",
+  "sourceCommit": "71d4371fa63095d09fb1d5271fdeeebbe8d0af75",
+  "updatedAt": "2026-12-28",
   "installedAt": "2026-06-25",
   "installMode": "bootstrap",
   "officialInstallCommands": [
@@ -44,5 +46,16 @@
     "python scripts/weekly_quality_report.py --skip-full-scaffold-tests",
     "Level-3 counter-example verifier returns rejected for val exposure"
   ],
-  "rollback": "Revert the bootstrap PR and restore the previous AGENTS.md, docs, scripts, workflow, CODEOWNERS, and metadata surfaces."
+  "rollback": "Revert the bootstrap PR and restore the previous AGENTS.md, docs, scripts, workflow, CODEOWNERS, and metadata surfaces.",
+  "acceptedChanges": [
+    "v0.5.0: what counts as proof, in docs/testing.md",
+    "v0.5.0: unittest discovery that runs zero tests fails the quality gate and ledger CI"
+  ],
+  "rejectedChanges": [
+    "v0.1.1: skills, contract memory, package bootstrap and weekly-report tooling; no local need in a small protocol template",
+    "v0.2.0: model-guidance doctrine and benchmark tooling; the PR Agent Inbox is already present",
+    "v0.3.0: review ceiling, PR evidence form and doctor warnings; no observed local trigger",
+    "v0.4.0: simple architecture defaults; they add always-loaded guidance that docs/dogfooding.md does not yet justify",
+    "v0.5.0: HEB's own doctor, benchmark-runner and weekly-report script changes; not vendored here"
+  ]
 }
